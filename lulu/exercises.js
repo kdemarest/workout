@@ -158,7 +158,7 @@ const WORKOUT_SECTIONS = [
     },
     {
         name: "Crutches and shoulders",
-        note: "With the upper body, 3 times a week. Crutches with 30–50% of your weight on the right leg (50–80 lb). The crutches carry the rest through the wrists and shoulders, so use the wheelchair beyond short trips, and let Ken push for long distances. Handle at the wrist crease with the arms hanging; cuff 1–1.5 inches below the elbow. Don't hop on the left leg. Sit on high seats, hips above the knees, and use a raised toilet seat: rising from a low seat is one of the hardest loads on the hip. Stand up on the left leg, pushing with the arms. Shoulder pain, an aching elbow or tingling fingers: use the wheelchair more until it settles.",
+        note: "With the upper body, 3 times a week. Crutches with 30–50% of your weight on the right leg (40–70 lb). The crutches carry the rest through the wrists and shoulders, so use the wheelchair beyond short trips, and let Ken push for long distances. Handle at the wrist crease with the arms hanging; cuff 1–1.5 inches below the elbow. Don't hop on the left leg. Sit on high seats, hips above the knees, and use a raised toilet seat: rising from a low seat is one of the hardest loads on the hip. Stand up on the left leg, pushing with the arms. Shoulder pain, an aching elbow or tingling fingers: use the wheelchair more until it settles.",
         exercises: [
             {
                 name: "Band external rotation",

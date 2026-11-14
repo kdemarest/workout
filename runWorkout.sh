@@ -24,7 +24,15 @@ if running; then
 else
   nohup python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$DIR" > /dev/null 2>&1 &
   echo $! > "$PIDFILE"
-  sleep 1
+  # Open the page only once the server answers (not after a guessed wait): up to 5 s, and loudly
+  # if the server died instead (the port taken, python missing).
+  for _ in $(seq 50); do
+    curl -fs -o /dev/null "$URL" && break
+    running || { rm -f "$PIDFILE"; echo "workout: the server exited at once (port $PORT taken? run: python3 -m http.server $PORT)" >&2; exit 1; }
+    sleep 0.1
+  done
+  curl -fs -o /dev/null "$URL" || { echo "workout: the server (pid $(cat "$PIDFILE")) didn't answer $URL within 5 s" >&2; exit 1; }
+  running || { rm -f "$PIDFILE"; echo "workout: the server exited (port $PORT taken by another? run: python3 -m http.server $PORT)" >&2; exit 1; }
   echo "workout: started (pid $(cat "$PIDFILE"))"
 fi
 termux-open-url "$URL" 2>/dev/null || echo "open $URL"

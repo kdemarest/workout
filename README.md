@@ -20,7 +20,7 @@ On an iPhone, open the page in Safari, then Share → Add to Home Screen: it ope
 - The week number counts from `PLAN_START` in each exercises file; steps that change with the week follow it.
 - −5 / +5 adjusts an exercise's working steps (not its rests) and is remembered on that device, per person.
 - Each main-workout pair is one entry (`pair()`): its steps run set A, set B, rest, repeated, and the card shows whichever exercise the current step belongs to; tabs or a sideways swipe on the card switch between the two. Each entry keeps its place while you switch away.
-- The screen stays on while a timer runs. On iPhone the beep plays as media, so the silent switch doesn't mute it.
+- The screen stays on while a timer runs. Inside Ken's Sleepr app (its Workout tab shows `ken/`), Sleepr keeps it on, since its WebView has no wake lock. On iPhone the beep plays as media, so the silent switch doesn't mute it.
 
 ## Adding a person
 

@@ -161,6 +161,8 @@ function beep() {
 }
 
 async function keepAwake(on) {
+    // Inside Ken's Sleepr app (its Workout tab), whose WebView has no wake lock: Sleepr keeps the screen on.
+    if (window.SleeprHost) { window.SleeprHost.keepScreenOn(on); return; }
     try {
         if (on && "wakeLock" in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request("screen");
         if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
