@@ -161,8 +161,8 @@ function beep() {
 }
 
 async function keepAwake(on) {
-    // Inside Ken's Sleepr app (its Workout tab), whose WebView has no wake lock: Sleepr keeps the screen on.
-    if (window.SleeprHost) { window.SleeprHost.keepScreenOn(on); return; }
+    // Inside Ken's Helthi app (its Workout tab; Sleepr until 21 Nov 2026), whose WebView has no wake lock: Helthi keeps the screen on.
+    if (window.HelthiHost) { window.HelthiHost.keepScreenOn(on); return; }
     try {
         if (on && "wakeLock" in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request("screen");
         if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
