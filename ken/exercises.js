@@ -1,4 +1,5 @@
-// Ken's exercises, from the Google Doc "Ken Arms" (the master copy; update this file when the doc changes).
+// Ken's exercises. This file is the master copy of his plan since 18 November 2026; the Google Doc
+// "Ken Arms" stopped being updated then and says so at its top.
 // Format and the steps()/pair() helpers: ../plan.js. Rep-based sets are timed from their tempo, rounded to 5 seconds.
 /* exported APP_TITLE, CAUTION_LABEL, PLAN_START, WORKOUT_SECTIONS, WORKOUT_PHASES */
 "use strict";
@@ -10,12 +11,18 @@ const PLAN_START = "2026-11-02"; // Monday of week 1
 const WORKOUT_SECTIONS = [
     {
         name: "Daily mobility",
-        note: "Every day, about 12 minutes, best when warm. Stretch to a mild pull, never into pain, and breathe out slowly into each hold. Overhead test every 2 weeks: measure the knuckles-to-floor gap for each hand.",
+        note: "Every day, about 19 minutes, with time to change position, best when warm. Stretch to a mild pull, never into pain, and breathe out slowly into each hold. Overhead test every 2 weeks: measure the knuckles-to-floor gap for each hand.",
         exercises: [
+            {
+                name: "Piriformis figure four",
+                sets: "90 seconds per side",
+                desc: "Lie on your back, knees bent and feet flat. Cross the right ankle over the left knee, letting the right knee fall open, and lift the left foot off the floor. Grasp the front of the left knee with both hands, not behind the thigh, and draw it gently toward the chest until you feel a stretch deep in the right buttock. Keep the head and hips on the floor and breathe out slowly. Then switch: left ankle over the right knee.",
+                steps: () => steps(1, 90, { sides: true })
+            },
             {
                 name: "Thoracic extension over a towel",
                 sets: "4 spots × 45 seconds",
-                desc: "Lie on your back over a tightly rolled towel or a 1 L bottle placed across the upper back at the bottom of the shoulder blades, hands behind the head, elbows pointing up, hips on the floor. Let the upper back drape over it and breathe out. Rest your head in your hands and let them lower it toward the floor, chin slightly tucked; don't let it hang back, and put a folded towel under it if your neck strains. Move the towel 2–3 cm higher for each spot, stopping below the neck. Keep it off the low back; this is for the upper back only.",
+                desc: "Lie on your back over a tightly rolled towel or a 1 L bottle placed across the upper back at the bottom of the shoulder blades, knees bent and feet flat, hands behind the head, elbows pointing up, hips on the floor. Let the upper back drape over it and breathe out. Rest your head in your hands and let them lower it toward the floor, chin slightly tucked; don't let it hang back, and put a folded towel under it if your neck strains. Move the towel 2–3 cm higher for each spot, stopping below the neck. Keep it off the low back; this is for the upper back only.",
                 progress: "From week 7, for the last 15 seconds of each spot, reach both straight arms overhead toward the floor.",
                 steps: () => [1, 2, 3, 4].map((n) => ({ label: `Spot ${n} of 4`, secs: 45 }))
             },
@@ -227,11 +234,11 @@ const WORKOUT_SECTIONS = [
                 {
                     name: "Scaption raise",
                     short: "Scaption",
-                    sets: "3 × 12–15. Pair 3",
-                    desc: "Standing, a 1.5–2 L bottle in each hand, thumbs up. Raise the straight arms to shoulder height, angled about 30° forward of straight out to the sides, in 2 seconds, and lower in 3 seconds.",
-                    progress: "At 3 × 15, hold 2 seconds at the top.",
-                    caution: "Light and pain-free; stop below shoulder height if the top of the lift hurts.",
-                    steps: () => steps(3, 65)
+                    sets: "3 × 8 slow reps, then a 20-second hold at the top. Pair 3",
+                    desc: "Standing, a 2.5 L bottle in each hand, thumbs up. Raise the straight arms to shoulder height, angled about 30° forward of straight out to the sides, in 2 seconds, hold 2 seconds, and lower in 4 seconds. After the 8th rep, stay at the top and hold for 20 seconds. The slow lowering and the holds stand in for heavier bottles: the set should end hard, the last few seconds of the hold a real effort.",
+                    progress: "Add 5 seconds to the final hold when all 3 sets' holds are steady, up to 30 seconds; then 10 reps per set.",
+                    caution: "Pain-free; stop below shoulder height if the top of the lift hurts. During the hold keep the shoulders down away from the ears; end it early if they shrug or the arms sag.",
+                    steps: () => steps(3, 85)
                 }
             ),
             pair(
